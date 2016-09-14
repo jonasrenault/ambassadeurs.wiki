@@ -164,8 +164,6 @@ getAmbassadeurs(): void {
       .getAmbassadeurs()
       .then(ambassadeurs => {
         this.ambassadeurs = ambassadeurs;
-        this.filteredAmbassadeurs = ambassadeurs;
-        this.ambassadeursService.drawChart(ambassadeurs);
       });
 }
 ```
@@ -219,3 +217,5 @@ That <app-ambassadeurs> tag is defined in the AmbassadeursComponent decorator :
   selector: 'app-ambassadeurs',
   ...
 ```
+
+If you start the application you should now see the list of ambassadors displayed on the page.
