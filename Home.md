@@ -140,8 +140,9 @@ When we call the getAmbassadeurs method of this service, it will return an array
       ambassadeurs: Ambassadeur[];
       ...
 
-Finally, all we need to do is call the getAmbassadeurs method when the component is initiated.
+Finally, all we need to do is call the getAmbassadeurs method when the component is initiated
 
+```javascript
     ngOnInit() {
       this.getAmbassadeurs();
     }
@@ -155,3 +156,4 @@ Finally, all we need to do is call the getAmbassadeurs method when the component
             this.ambassadeursService.drawChart(ambassadeurs);
           });
     }
+```
