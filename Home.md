@@ -89,4 +89,10 @@ We can then add a method to the AmbassadeursService class to retrieve the data. 
       return Promise.reject(error.message || error);
     }
 
+Don't forget to add the import statements to make this work :
+
+    import { Http } from '@angular/http';
+    import { Ambassadeur } from './ambassadeur';
+    
+    import 'rxjs/add/operator/toPromise';
 
