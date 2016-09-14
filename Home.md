@@ -67,7 +67,9 @@ To generate a new service class, run
 
     ng g service ambassadeurs
 
+You can then edit the `ambassadeurs.service.ts` file. To make an http request, we will use Angular's Http service class. To use that service, we have to inject it into the AmbassadeursService class as such:
 
+    constructor(private http: Http) { }
 
 
 
