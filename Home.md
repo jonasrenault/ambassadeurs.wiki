@@ -114,3 +114,44 @@ Finally, to make this AmbassadeursService injectable into other components, we n
       providers: [AmbassadeursService],
       ...
     })
+
+## Create a component
+
+We will now create a new component that will use the AmbassadeursService to fetch the data and display it. Generate a new component by running :
+
+    ng g component ambassadeurs
+
+This creates a new ambassadeurs folder which contains the files for the AmbassadeursComponent. We will start by editing the `ambassadeurs.component.ts` file to inject the AmbassadeursService we created previously. To do that, simply inject it in the constructor
+
+    constructor(private ambassadeursService: AmbassadeursService) { }
+
+and don't forget to import it at the top
+
+    import { AmbassadeursService } from '../ambassadeurs.service';
+
+When we call the getAmbassadeurs method of this service, it will return an array of Ambassadeur objects which we want to display in the component. So we will add a new field to the component to store that array.
+
+    import { Ambassadeur } from '../ambassadeur';
+
+    ...
+
+    export class AmbassadeursComponent implements OnInit {
+
+      ambassadeurs: Ambassadeur[];
+      ...
+
+Finally, all we need to do is call the getAmbassadeurs method when the component is initiated.
+
+    ngOnInit() {
+      this.getAmbassadeurs();
+    }
+
+    getAmbassadeurs(): void {
+      this.ambassadeursService
+          .getAmbassadeurs()
+          .then(ambassadeurs => {
+            this.ambassadeurs = ambassadeurs;
+            this.filteredAmbassadeurs = ambassadeurs;
+            this.ambassadeursService.drawChart(ambassadeurs);
+          });
+    }
