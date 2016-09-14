@@ -114,14 +114,15 @@ import 'rxjs/add/operator/toPromise';
 
 Finally, to make this AmbassadeursService injectable into other components, we need to define a provider for it. Simply edit the `ambassadeurs.module.ts` file and add the following lines :
 
-    import { AmbassadeursService } from './ambassadeurs.service';
+```javascript
+import { AmbassadeursService } from './ambassadeurs.service';
 
-
-    @NgModule({
-      ...  
-      providers: [AmbassadeursService],
-      ...
-    })
+@NgModule({
+  ...  
+  providers: [AmbassadeursService],
+  ...
+})
+```
 
 ## Create a component
 
@@ -168,3 +169,22 @@ getAmbassadeurs(): void {
       });
 }
 ```
+
+### Edit the template
+
+The Ambassadeurs component specifies a `templateUrl: './ambassadeurs.component.html'` which is an html fragment that will be managed by this component. In order to display the list of ambassadors, we must modify this fragment
+
+```html
+<div class="container">
+
+  <ul class="list-group ambassadeurs">
+    <li *ngFor="let ambassadeur of ambassadeurs" class="list-group-item">
+      <span class="name">{{ambassadeur.name}}</span>
+      <span class="detail">{{ambassadeur.year}} - {{ambassadeur.country}}</span>
+    </li>
+  </ul>
+
+</div> <!-- /container -->
+```
+
+He we are simply using a for loop on the ambassadeurs field of the component. Once the field gets populated, the html fragment will update and create a list item for each Ambassadeur object.
