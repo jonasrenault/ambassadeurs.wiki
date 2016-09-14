@@ -188,3 +188,34 @@ The Ambassadeurs component specifies a `templateUrl: './ambassadeurs.component.h
 ```
 
 He we are simply using a for loop on the ambassadeurs field of the component. Once the field gets populated, the html fragment will update and create a list item for each Ambassadeur object.
+
+### Instantiate the component
+
+To be able to instantiate the AmbassadeursComponent, we must first make sure that it is available in the ambassadeurs module. 
+
+```javascript
+import { AmbassadeursComponent } from './ambassadeurs/ambassadeurs.component';
+...
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    AmbassadeursComponent
+  ],
+  ...
+}
+```
+
+Once we've declared our component, we can simply edit the AppComponent's template to include the AmbassadeursComponent. Edit the app.component.html file
+
+```html
+<app-ambassadeurs></app-ambassadeurs>
+```
+
+That <app-ambassadeurs> tag is defined in the AmbassadeursComponent decorator :
+
+```javascript
+@Component({
+  selector: 'app-ambassadeurs',
+  ...
+```
