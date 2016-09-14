@@ -77,32 +77,40 @@ To generate a new service class, run
 
 You can then edit the `ambassadeurs.service.ts` file. To make an http request, we will use Angular's Http service class. To use that service, we have to inject it into the AmbassadeursService class as such:
 
-    constructor(private http: Http) { }
+```javascript
+constructor(private http: Http) { }
+```
 
 We also add a private field to the AmbassadeursService class to store the URL for the request. Since we want to retrieve the contents of the json file, we indicate the path to that file.
 
-    private ambassadeursUrl = 'app/ambassadeurs.json';
+```javascript
+private ambassadeursUrl = 'app/ambassadeurs.json';
+```
 
 We can then add a method to the AmbassadeursService class to retrieve the data. The http get request will be asynchronous so the method will return a Promise for an array of Ambassadeur objects.
 
-    getAmbassadeurs(): Promise<Ambassadeur[]> {
-      return this.http.get(this.ambassadeursUrl)
-                 .toPromise()
-                 .then(response => response.json() as Ambassadeur[])
-                 .catch(this.handleError);
-    }
+```javascript
+getAmbassadeurs(): Promise<Ambassadeur[]> {
+  return this.http.get(this.ambassadeursUrl)
+             .toPromise()
+             .then(response => response.json() as Ambassadeur[])
+             .catch(this.handleError);
+}
 
-    private handleError(error: any): Promise<any> {
-      console.error('An error occurred', error); // for demo purposes only
-      return Promise.reject(error.message || error);
-    }
+private handleError(error: any): Promise<any> {
+  console.error('An error occurred', error); // for demo purposes only
+  return Promise.reject(error.message || error);
+}
+```
 
 Don't forget to add the import statements to make this work :
 
-    import { Http } from '@angular/http';
-    import { Ambassadeur } from './ambassadeur';
+```typescript
+import { Http } from '@angular/http';
+import { Ambassadeur } from './ambassadeur';
     
-    import 'rxjs/add/operator/toPromise';
+import 'rxjs/add/operator/toPromise';
+```
 
 Finally, to make this AmbassadeursService injectable into other components, we need to define a provider for it. Simply edit the `ambassadeurs.module.ts` file and add the following lines :
 
