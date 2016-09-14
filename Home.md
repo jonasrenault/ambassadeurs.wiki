@@ -59,6 +59,14 @@ This command will generate an empty Angular 2 component.
 
 # Step 1: Fetching the data
 
+## Check out the code
+
+If you want to skip ahead and just get the code for this part, checkout the step1 branch from the repository :
+
+    git checkout -b step1
+
+## Create the service class
+
 The project is setup with a file `ambassadeurs.json` which contains the list of ambassadors that we will use for this project. We've also included a class, **Ambassadeur** in the file `ambassadeur.ts` which defines an Ambassadeur object with three fields: **country**, **name** and **year**. Our first task will be to retrieve the data in the json file and format it as an array of Ambassadeur objects.
 
 To retrieve the data, we will make an http request to the server hosting the web app asking for the json file that contains the data. We'll put this in an Ambassadeur Service which we will be able to inject into any component that needs the data.
@@ -96,3 +104,13 @@ Don't forget to add the import statements to make this work :
     
     import 'rxjs/add/operator/toPromise';
 
+Finally, to make this AmbassadeursService injectable into other components, we need to define a provider for it. Simply edit the `ambassadeurs.module.ts` file and add the following lines :
+
+    import { AmbassadeursService } from './ambassadeurs.service';
+
+
+    @NgModule({
+      ...  
+      providers: [AmbassadeursService],
+      ...
+    })
