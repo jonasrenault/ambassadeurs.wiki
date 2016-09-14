@@ -27,3 +27,47 @@ So the possibilities are many and the consequences painful. Discussing the benef
 
 ## Checking out the repository
 
+To begin, clone this project's repository 
+
+    git@github.com:jonasrenault/ambassadeurs.git
+
+The master branch of the repository contains just the initial project setup with the options discussed above. To install the project's dependencies, run
+
+    npm install
+
+## Using Angular-CLI
+
+Full documentation on how to use the Angular-CLI is available on the [github page](https://github.com/angular/angular-cli). Here are some of the commands we will use in this tutorial.
+
+### Start a development server
+
+    ng serve
+
+This will start a development server. You can then navigate to **http://localhost:4200/** to see the app. The app will automatically reload when you save any changes to the source files.
+
+### Run unit tests
+
+    ng test
+
+This will run all the unit tests in the project.
+
+### Generate a component
+
+    ng g component ambassadeurs
+
+This command will generate an empty Angular 2 component.
+
+# Step 1: Fetching the data
+
+The project is setup with a file `ambassadeurs.json` which contains the list of ambassadors that we will use for this project. We've also included a class, **Ambassadeur** in the file `ambassadeur.ts` which defines an Ambassadeur object with three fields: **country**, **name** and **year**. Our first task will be to retrieve the data in the json file and format it as an array of Ambassadeur objects.
+
+To retrieve the data, we will make an http request to the server hosting the web app asking for the json file that contains the data. We'll put this in an Ambassadeur Service which we will be able to inject into any component that needs the data.
+
+To generate a new service class, run
+
+    ng g service ambassadeurs
+
+
+
+
+
