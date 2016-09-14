@@ -12,4 +12,18 @@ To install and use this project you need to have **Node.js** and **npm** install
 
 We will also be using [Angular-CLI](https://github.com/angular/angular-cli). To install it, run `npm install -g angular-cli@webpack`
 
+# Initial setup
+
+Starting a new project with Angular can be a painful exercise as you'll have to choose from a slew of options. Angular itself for example has two different versions, Angular 1.x and Angular 2.x.
+On top of that, you'll also need to decide on 
+
+* A JavaScript preprocessor : TypeScript, Dart, or plain JavaScript
+* A CSS preprocessor : Sass, Less, or none
+* A Modules management tool : Webpack or SystemJS
+* A Task management tool : gulp, npm, Angular-CLI
+* Probably a UI Component framework : Bootstrap, Angular Material ...
+
+So the possibilities are many and the consequences painful. Discussing the benefits of each solution is not within the scope of this tutorial. Let's just accept that we will use Angular 2, with TypeScript, Angular-CLI with Webpack and Bootstrap.
+
+## Checking out the repository
 
