@@ -78,15 +78,15 @@ We also add a private field to the AmbassadeursService class to store the URL fo
 We can then add a method to the AmbassadeursService class to retrieve the data. The http get request will be asynchronous so the method will return a Promise for an array of Ambassadeur objects.
 
     getAmbassadeurs(): Promise<Ambassadeur[]> {
-    return this.http.get(this.ambassadeursUrl)
-               .toPromise()
-               .then(response => response.json() as Ambassadeur[])
-               .catch(this.handleError);
-  }
+      return this.http.get(this.ambassadeursUrl)
+                 .toPromise()
+                 .then(response => response.json() as Ambassadeur[])
+                 .catch(this.handleError);
+    }
 
-  private handleError(error: any): Promise<any> {
-    console.error('An error occurred', error); // for demo purposes only
-    return Promise.reject(error.message || error);
-  }
+    private handleError(error: any): Promise<any> {
+      console.error('An error occurred', error); // for demo purposes only
+      return Promise.reject(error.message || error);
+    }
 
 
