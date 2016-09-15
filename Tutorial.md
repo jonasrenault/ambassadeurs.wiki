@@ -29,11 +29,15 @@ So the possibilities are many and the consequences painful. Discussing the benef
 
 To begin, clone this project's repository 
 
-    git@github.com:jonasrenault/ambassadeurs.git
+```bash
+git clone git@github.com:jonasrenault/ambassadeurs.git
+```
 
 The master branch of the repository contains just the initial project setup with the options discussed above. To install the project's dependencies, run
 
-    npm install
+```bash
+npm install
+```
 
 ## Using Angular-CLI
 
