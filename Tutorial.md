@@ -10,7 +10,7 @@ The data we will use for this tutorial is a list of French ambassadors to foreig
 
 To install and use this project you need to have **Node.js** and **npm** installed on your machine. You can install them from [here](http://blog.npmjs.org/post/85484771375/how-to-install-npm). You need to have node **v5.x.x** or higher and npm **3.x.x** or higher. To check which version you are using, run `node -v` and `npm -v` in a terminal window.
 
-We will also be using [Angular-CLI](https://github.com/angular/angular-cli). To install it, run `npm install -g angular-cli@webpack`
+We will also be using [Angular-CLI](https://github.com/angular/angular-cli). To install it, run `npm install -g angular-cli@webpack`.
 
 # Initial setup
 
@@ -23,19 +23,19 @@ On top of that, you'll also need to decide on
 * A Task management tool : gulp, npm, Angular-CLI
 * Probably a UI Component framework : Bootstrap, Angular Material ...
 
-So the possibilities are many and the consequences painful. Discussing the benefits of each solution is not within the scope of this tutorial. Let's just accept that we will use Angular 2, with TypeScript, Angular-CLI with Webpack and Bootstrap.
+So the possibilities are many and the consequences painful. Discussing the benefits of each solution is not within the scope of this tutorial. Let's just accept that we will use Angular 2 with TypeScript, Angular-CLI with Webpack and Bootstrap.
 
 ## Checking out the repository
 
 To begin, clone this project's repository 
 
-```bash
+```
 git clone git@github.com:jonasrenault/ambassadeurs.git
 ```
 
 The master branch of the repository contains just the initial project setup with the options discussed above. To install the project's dependencies, run
 
-```bash
+```
 npm install
 ```
 
@@ -45,19 +45,25 @@ Full documentation on how to use the Angular-CLI is available on the [github pag
 
 ### Start a development server
 
-    ng serve
+```
+ng serve
+```
 
 This will start a development server. You can then navigate to **http://localhost:4200/** to see the app. The app will automatically reload when you save any changes to the source files.
 
 ### Run unit tests
 
-    ng test
+```
+ng test
+```
 
 This will run all the unit tests in the project.
 
 ### Generate a component
 
-    ng g component ambassadeurs
+```
+ng g component ambassadeurs
+````
 
 This command will generate an empty Angular 2 component.
 
@@ -67,17 +73,21 @@ This command will generate an empty Angular 2 component.
 
 If you want to skip ahead and just get the code for this part, checkout the step1 branch from the repository :
 
-    git checkout -b step1
+```
+git checkout -b step1
+```
 
 ## Create the service class
 
 The project is setup with a file `ambassadeurs.json` which contains the list of ambassadors that we will use for this project. We've also included a class, **Ambassadeur** in the file `ambassadeur.ts` which defines an Ambassadeur object with three fields: **country**, **name** and **year**. Our first task will be to retrieve the data in the json file and format it as an array of Ambassadeur objects.
 
-To retrieve the data, we will make an http request to the server hosting the web app asking for the json file that contains the data. We'll put this in an Ambassadeur Service which we will be able to inject into any component that needs the data.
+To retrieve the data, we will make an http request to the server hosting the web app asking for the json file that contains the data. We'll put this in an **AmbassadeurService** which we will be able to inject into any component that needs the data.
 
 To generate a new service class, run
 
-    ng g service ambassadeurs
+```
+ng g service ambassadeurs
+```
 
 You can then edit the `ambassadeurs.service.ts` file. To make an http request, we will use Angular's Http service class. To use that service, we have to inject it into the AmbassadeursService class as such:
 
@@ -85,13 +95,13 @@ You can then edit the `ambassadeurs.service.ts` file. To make an http request, w
 constructor(private http: Http) { }
 ```
 
-We also add a private field to the AmbassadeursService class to store the URL for the request. Since we want to retrieve the contents of the json file, we indicate the path to that file.
+We also add a private field to the **AmbassadeursService** class to store the URL for the request. Since we want to retrieve the contents of the json file, we indicate the path to that file.
 
 ```javascript
 private ambassadeursUrl = 'app/ambassadeurs.json';
 ```
 
-We can then add a method to the AmbassadeursService class to retrieve the data. The http get request will be asynchronous so the method will return a Promise for an array of Ambassadeur objects.
+We can then add a method to the AmbassadeursService class to retrieve the data. The http get request will be asynchronous so the method will return a **Promise** for an array of **Ambassadeur** objects.
 
 ```javascript
 getAmbassadeurs(): Promise<Ambassadeur[]> {
@@ -109,7 +119,7 @@ private handleError(error: any): Promise<any> {
 
 Don't forget to add the import statements to make this work :
 
-```typescript
+```javascript
 import { Http } from '@angular/http';
 import { Ambassadeur } from './ambassadeur';
     
@@ -132,20 +142,23 @@ import { AmbassadeursService } from './ambassadeurs.service';
 
 We will now create a new component that will use the AmbassadeursService to fetch the data and display it. Generate a new component by running :
 
-    ng g component ambassadeurs
+```
+ng g component ambassadeurs
+```
 
-This creates a new ambassadeurs folder which contains the files for the AmbassadeursComponent. We will start by editing the `ambassadeurs.component.ts` file to inject the AmbassadeursService we created previously. To do that, simply inject it in the constructor
+This creates a new **ambassadeurs** folder which contains the files for the **AmbassadeursComponent**. We will start by editing the `ambassadeurs.component.ts` file to inject the AmbassadeursService we created previously. To do that, simply inject it in the constructor
 
 ```javascript
 constructor(private ambassadeursService: AmbassadeursService) { }
 ```
+
 and don't forget to import it at the top
 
 ```javascript
 import { AmbassadeursService } from '../ambassadeurs.service';
 ```
 
-When we call the getAmbassadeurs method of this service, it will return an array of Ambassadeur objects which we want to display in the component. So we will add a new field to the component to store that array.
+When we call the **getAmbassadeurs** method of this service, it will return an array of Ambassadeur objects which we want to display in the component. So we will add a new field to the component to store that array.
 
 ```javascript
 import { Ambassadeur } from '../ambassadeur';
@@ -193,7 +206,7 @@ He we are simply using a for loop on the ambassadeurs field of the component. On
 
 ### Instantiate the component
 
-To be able to instantiate the AmbassadeursComponent, we must first make sure that it is available in the ambassadeurs module. 
+To be able to instantiate the **AmbassadeursComponent**, we must first make sure that it is available in the ambassadeurs module. 
 
 ```javascript
 import { AmbassadeursComponent } from './ambassadeurs/ambassadeurs.component';
@@ -208,7 +221,7 @@ import { AmbassadeursComponent } from './ambassadeurs/ambassadeurs.component';
 }
 ```
 
-Once we've declared our component, we can simply edit the AppComponent's template to include the AmbassadeursComponent. Edit the app.component.html file
+Once we've declared our component, we can simply edit the AppComponent's template to include the AmbassadeursComponent. Edit the `app.component.html` file
 
 ```html
 <app-ambassadeurs></app-ambassadeurs>
@@ -223,3 +236,21 @@ That <app-ambassadeurs> tag is defined in the AmbassadeursComponent decorator :
 ```
 
 If you start the application you should now see the list of ambassadors displayed on the page.
+
+
+# Step 2: Filtering the list
+
+## Check out the code
+
+If you want to skip ahead and just get the code for this part, checkout the step2 branch from the repository :
+
+```
+git checkout -b step2
+```
+
+## A note on the absence of filter in Angular 2
+
+With Angular 1, filtering an array of objects to be displayed was made easy with the `filter` directive. For performance reasons, the Angular 2 team chose not to implement those in the new version of Angular. A detailed explanation is available in the [docs](https://angular.io/docs/ts/latest/guide/pipes.html#!#no-filter-pipe).
+
+
+
