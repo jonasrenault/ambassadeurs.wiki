@@ -282,13 +282,28 @@ Also add the import statement for the FormControl class:
 import { FormControl } from '@angular/forms';
 ```
 
+The FormControl class depends on the ReactiveFormsModule of Angular. Therefore it's necessary to include this module in our own `app.module.ts`:
+
+```javascript
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+...
+
+imports: [
+  BrowserModule,
+  FormsModule,
+  ReactiveFormsModule,
+  HttpModule
+]
+```
+
 ## Add the filter logic to the component
 
 We can use the **FormControl** objects to watch for value changes from the user and call a filter function. But we don't want to overcharge the application by filtering every time the user types on a key. So we add a debounce value to wait a bit until the user has stopped typing before filtering the list.
 
 Add the following import to `ambassadeurs.component.ts` :
 
-```javscript
+```javascript
 import 'rxjs/add/operator/debounceTime';
 ```
 
@@ -324,8 +339,29 @@ doFilter(): void {
 }
 ```
 
-This method produced a filtered array of ambassadeur objects and stores it on the filteredAmbassadeurs field of the component. Add this field declaration as well:
+This method produces a filtered array of ambassadeur objects and stores it on the filteredAmbassadeurs field of the component. Add this field declaration as well:
 
 ```javascript
 filteredAmbassadeurs: Ambassadeur[];
+```
+
+Lastly, we need to call the doFilter method when we receive the list of ambassadors. Update the getAmbassadeurs method:
+
+```javascript
+getAmbassadeurs(): void {
+  this.ambassadeursService
+      .getAmbassadeurs()
+      .then(ambassadeurs => {
+        this.ambassadeurs = ambassadeurs;
+        this.doFilter();
+      });
+}
+```
+
+### Change the list in the template
+
+Because we now want to display the filtered list and not the original one, we must change the `ambassadeurs.component.html` template to update the **ngFor** directive:
+
+```html
+<li *ngFor="let ambassadeur of filteredAmbassadeurs" class="list-group-item">
 ```
