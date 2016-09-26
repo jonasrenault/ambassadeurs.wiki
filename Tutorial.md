@@ -260,11 +260,11 @@ Go ahead and modify `ambassadeurs.component.html` to add the following bit:
 
 ```html
 <form class="form-filter">
-    <h3 class="form-signin-heading">Filter list</h3>
-    <input type="text" class="form-control" placeholder="Name" autofocus [value]="filter.name" [formControl]="nameControl">
-    <input type="text" class="form-control" placeholder="Country" [value]="filter.country" [formControl]="countryControl">
-    <input type="number" maxlength="4" min="0" class="form-control" placeholder="Year" [value]="filter.year" [formControl]="yearControl">
-  </form>
+  <h3 class="form-signin-heading">Filter list</h3>
+  <input type="text" class="form-control" placeholder="Name" autofocus [value]="filter.name" [formControl]="nameControl">
+  <input type="text" class="form-control" placeholder="Country" [value]="filter.country" [formControl]="countryControl">
+  <input type="number" maxlength="4" min="0" class="form-control" placeholder="Year" [value]="filter.year" [formControl]="yearControl">
+</form>
 ```
 
 We've added 3 input fields for the name, year and country. Each input has its value linked to a field on the filter variable. Each input is also linked to a formControl object. We need to add these variables to the component's controller. So modify `ambassadeurs.component.ts` to add them :
@@ -284,4 +284,48 @@ import { FormControl } from '@angular/forms';
 
 ## Add the filter logic to the component
 
+We can use the **FormControl** objects to watch for value changes from the user and call a filter function. But we don't want to overcharge the application by filtering every time the user types on a key. So we add a debounce value to wait a bit until the user has stopped typing before filtering the list.
 
+Add the following import to `ambassadeurs.component.ts` :
+
+```javscript
+import 'rxjs/add/operator/debounceTime';
+```
+
+and update the **ngOnInit** method as such:
+
+```javascript
+ngOnInit() {
+  this.getAmbassadeurs();
+  this.countryControl.valueChanges.debounceTime(300).subscribe(newValue => {
+    this.filter.country = newValue;
+    this.doFilter();
+  });
+  this.yearControl.valueChanges.debounceTime(300).subscribe(newValue => {
+    this.filter.year = newValue;
+    this.doFilter();
+  });
+  this.nameControl.valueChanges.debounceTime(300).subscribe(newValue => {
+    this.filter.name = newValue;
+    this.doFilter()
+  });
+}
+```
+
+The change listeners that we're setting up on the **FormControls** are calling a method doFilter which is in charge of filtering the list of ambassadors. Add the following doFilter method to the **AmbassadeursComponent**:
+
+```javascript
+doFilter(): void {
+  const nameFilter = this.filter.name ? this.filter.name.toLowerCase() : null;
+  const countryFilter = this.filter.country ? this.filter.country.toLowerCase() : null;
+  this.filteredAmbassadeurs = this.ambassadeurs.filter(element => {
+    return (!nameFilter || element.name.toLowerCase().indexOf(nameFilter) !== -1) && (!countryFilter || element.country.toLowerCase().indexOf(countryFilter) !== -1) && (!this.filter.year || element.year === this.filter.year);
+  });
+}
+```
+
+This method produced a filtered array of ambassadeur objects and stores it on the filteredAmbassadeurs field of the component. Add this field declaration as well:
+
+```javascript
+filteredAmbassadeurs: Ambassadeur[];
+```
