@@ -365,3 +365,93 @@ Because we now want to display the filtered list and not the original one, we mu
 ```html
 <li *ngFor="let ambassadeur of filteredAmbassadeurs" class="list-group-item">
 ```
+
+
+# Step 3: Display a chart
+
+## Check out the code
+
+If you want to skip ahead and just get the code for this part, checkout the step3 branch from the repository :
+
+```
+git checkout -b step3
+```
+
+## Add the Plotly library
+
+We'll use the Plotly.js library to display a chart. Download the library and save it as a dependency:
+
+```bash
+npm install plotly.js --save
+```
+
+You'll need to modify angular-cli.json to tell it to include the plotly.js script file as well :
+
+```javascript
+"scripts": [
+      "../node_modules/jquery/dist/jquery.js",
+      "../node_modules/tether/dist/js/tether.js",
+      "../node_modules/bootstrap/dist/js/bootstrap.js",
+      "../node_modules/plotly.js/dist/plotly.js"
+ ],
+```
+
+## Update the AmbassadeursService class
+
+Add the following method to the AmbassadeursService class which contains logic to display the chart:
+
+```javascript
+  drawChart(items: Ambassadeur[]): void {
+    const byYear = items.reduce((res, item) => {
+      res[item.year] = res[item.year] || {count: 0, particule: 0};
+      res[item.year].count ++;
+      const name = item.name.toLowerCase();
+      if (name.indexOf('de ') !== -1 || name.indexOf("d' ") !== -1 || name.indexOf('du ') !== -1) {
+        res[item.year].particule++;
+      }
+      return res;
+    }, {});
+
+    const trace = {
+      x: [],
+      y: [],
+      mode: 'markers',
+      type: 'scatter'
+    };
+
+    for (const year in byYear) {
+      if (byYear.hasOwnProperty(year)) {
+        trace.x.push(year);
+        trace.y.push(byYear[year].particule * 100.0 / byYear[year].count);
+      }
+    }
+
+    Plotly.newPlot('graphContainer', [trace]);
+
+  }
+```
+
+## Update the Ambassadeurs Component
+
+We have to do two things. First, update the template to include a container for the graph: 
+
+```html
+<div class="card">
+  <h3 class="card-header">Proportion d'ambassadeurs à particule par année de nomination</h3>
+  <div class="card-block">
+    <div id="graphContainer"></div>
+  </div>
+</div>
+```
+
+Then update the controller to call the drawChart method on the AmbassadeursService:
+
+```javascript
+doFilter(): void {
+  ...
+  this.filteredAmbassadeurs = this.ambassadeurs.filter(element => {
+      ...
+  });
+  this.ambassadeursService.drawChart(this.filteredAmbassadeurs);
+}
+```
