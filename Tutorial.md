@@ -252,5 +252,36 @@ git checkout -b step2
 
 With Angular 1, filtering an array of objects to be displayed was made easy with the `filter` directive. For performance reasons, the Angular 2 team chose not to implement those in the new version of Angular. A detailed explanation is available in the [docs](https://angular.io/docs/ts/latest/guide/pipes.html#!#no-filter-pipe).
 
+## Add the filter inputs
+
+At this point, we need to modify the Ambassadeur's component to include some input elements for the user to type in some filters. Again, there are different ways to do this as forms are a big part of web applications and Angular2 has lots of options for managing them. For this example we'll use Angular's **ReactiveFormsModule** which gives us the option of adding a debounce time to the inputs. We also won't use a specific pipe for this, but instead implement the filtering logic in the component itself.
+
+Go ahead and modify `ambassadeurs.component.html` to add the following bit:
+
+```html
+<form class="form-filter">
+    <h3 class="form-signin-heading">Filter list</h3>
+    <input type="text" class="form-control" placeholder="Name" autofocus [value]="filter.name" [formControl]="nameControl">
+    <input type="text" class="form-control" placeholder="Country" [value]="filter.country" [formControl]="countryControl">
+    <input type="number" maxlength="4" min="0" class="form-control" placeholder="Year" [value]="filter.year" [formControl]="yearControl">
+  </form>
+```
+
+We've added 3 input fields for the name, year and country. Each input has its value linked to a field on the filter variable. Each input is also linked to a formControl object. We need to add these variables to the component's controller. So modify `ambassadeurs.component.ts` to add them :
+
+```javascript
+filter: Ambassadeur = {name: '', country: '', year:null};
+nameControl = new FormControl();
+countryControl = new FormControl();
+yearControl = new FormControl();
+```
+
+Also add the import statement for the FormControl class: 
+
+```javascript
+import { FormControl } from '@angular/forms';
+```
+
+## Add the filter logic to the component
 
 
